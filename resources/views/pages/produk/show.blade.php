@@ -3,7 +3,7 @@
 @section('content')
     <h1>Daftar Produk</h1>
     <hr>
-    <a href="/product/create" type="button" class="btn btn-dark mb-3">Tambah Data</a>
+    <a href="/product/create" type="button" class="btn btn-dark mb-3">† Tambah Data</a>
     <div class="alert alert-info">
         <b>Nama Toko :</b> {{ $data_toko['nama_toko'] }}
         <br>
@@ -37,6 +37,7 @@
                             <th scope="col">Nama Produk</th>
                             <th scope="col" style="width: 15%">Harga</th>
                             <th scope="col" style="width: 15%">Kategori</th>
+                            <th scope="col" style="width: 15%">Gambar</th>
                             <th scope="col">Deskripsi Produk</th>
                             <th scope="col" class="text-center" style="width: 20%">Aksi</th>
                         </tr>
@@ -56,6 +57,11 @@
                                 <td>
                                     <span class="badge bg-light text-dark border">
                                        {{ $item->nama_kategori }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        {{ $item->gambar }}
                                     </span>
                                 </td>
                                 <td> 

@@ -1,0 +1,42 @@
+        .card-product {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card-header {
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            border-bottom: none;
+        }
+
+        .label-spec {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .value-spec {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0dcaf0;
+        }
+
+        .product-img {
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-img:hover {
+            transform: scale(1.02);
+        }

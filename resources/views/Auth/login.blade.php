@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('adminlte/dist/css/adminlte.min.css') }}">
     <link rel="stylesheet" href="{{ asset('adminlte/dist/css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </head>
 
 <body class="hold-transition login-page">
@@ -18,19 +20,18 @@
         <div class="login-logo">
             <a href="#"><b>Elektronik</b>ku</a>
         </div>
-
+        @if (session('error'))
+                    <script>
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: "{{ session('error') }}",
+                            confirmButtonColor: '#d33',
+                        })
+                    </script>
+                @endif
         <div class="card">
             <div class="card-body login-card-body" style="border-radius: 25px;">
-                @if (session('failed'))
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert"
-                        style="border-radius: 10px;">
-                        {{ session('failed') }}
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                @endif
-
                 <p class="login-box-msg">Selamat Datang Kembali!</p>
 
                 <form action="/login" method="POST">
@@ -54,16 +55,13 @@
                         @error('password')
                             <small class="text-danger ml-1">{{ $message }}</small>
                         @enderror
-                        <div class="input-group" style="position: relative;">
+                        <div class="input-group">
                             <input type="password" name="password" id="password" class="form-control"
                                 placeholder="Password">
-                            <div class="show-password"
-                                style="position: absolute; right: 45px; top: 10px; z-index: 10; cursor: pointer;">
-                                <i id="password-lock"></i>
-                            </div>
+
                             <div class="input-group-append">
-                                <div class="input-group-text">
-                                    <span class="fas fa-lock"></span>
+                                <div class="input-group-text" id="togglePassword" style="cursor: pointer;">
+                                    <span class="fas fa-eye" id="eye-icon"></span>
                                 </div>
                             </div>
                         </div>
@@ -88,19 +86,19 @@
     <script src="{{ asset('adminlte/plugins/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('adminlte/dist/js/adminlte.min.js') }}"></script>
-
     <script>
-        $('.show-password').on('click', function() {
-            const passwordField = $('#password');
-            const icon = $('#password-lock');
+        const togglePassword = document.querySelector('#togglePassword');
+        const passwordInput = document.querySelector('#password');
+        const eyeIcon = document.querySelector('#eye-icon');
 
-            if (passwordField.attr('type') === 'password') {
-                passwordField.attr('type', 'text');
-                icon.removeClass('fa-eye').addClass('fa-eye-slash');
-            } else {
-                passwordField.attr('type', 'password');
-                icon.removeClass('fa-eye-slash').addClass('fa-eye');
-            }
+        togglePassword.addEventListener('click', function() {
+            // Toggle tipe input
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Toggle icon mata (eye vs eye-slash)
+            eyeIcon.classList.toggle('fa-eye');
+            eyeIcon.classList.toggle('fa-eye-slash');
         });
     </script>
 </body>

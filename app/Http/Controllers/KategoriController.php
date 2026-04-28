@@ -12,8 +12,8 @@ class KategoriController extends Controller
      */
     public function index()
     {
-        $kategori = kategori::get();
-        return view('pages.kategori.show',compact(('kategori')));
+        $kategori = kategori::all();
+        return view('pages.kategori.show',compact('kategori'));
     }
 
     /**
@@ -21,6 +21,7 @@ class KategoriController extends Controller
      */
     public function create()
     {
+        
         return view('pages.kategori.add');
     }
 

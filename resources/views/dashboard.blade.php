@@ -1,15 +1,42 @@
 @extends('layout.master')
 
 @section('content')
-    <div class="card bg-dark text-white">
-        <div class="welcome-banner">
-            <h1 style="font-size: 1.8rem;">Selamat Datang Kembali {{ Auth()->user()->name }} ! 🖐</h1>
-            <p style="opacity: 0.8;">Hari ini {{ date('l, d F Y H:i') }}.</p>
-        </div>
+    <div class="card card-welcome shadow">
+        <div class="card-body p-4">
+            <h2 class="font-weight-bold">Selamat Datang Kembali, {{ Auth::user()->name ?? 'Yoga' }}! 👋</h2>
 
-        <div class="stats-grid">
-            <p class="stat-card">Semangat kerjanya </p>
-        </div>
+            <p class="mb-2">
+                <i class="far fa-calendar-alt mr-1"></i>
+                <span id="clock">Memuat waktu realtime</span>
+            </p>
 
+            <hr>
+
+            <p class="lead mb-0 text-italic">"Semangat kerjanya, tetap fokus!"</p>
+
+            <i class="fas fa-rocket welcome-icon"></i>
+        </div>
     </div>
+    
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            // Format Indonesia
+            document.getElementById('clock').innerHTML = now.toLocaleDateString('id-ID', options);
+        }
+
+        // Jalankan setiap 1 detik
+        setInterval(updateClock, 1000);
+        updateClock(); // Jalankan langsung saat halaman buka
+    </script>
 @endsection

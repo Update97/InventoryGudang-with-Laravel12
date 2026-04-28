@@ -2,6 +2,9 @@
 
 @section('content')
     <h1>Kategori Produk</h1>
+    <a href="/kategori" class="btn-back">
+        <span class="icon">&larr;</span> Kembali ke Kategori
+    </a>
     <hr>
     <div class="card">
         <dic class="card-header bg-info">Update Kategori</dic>
@@ -26,7 +29,6 @@
                     <label class="form-label">Deskripsi</label>
                     <textarea name="deskripsi_kategori" class="form-control">{{ $data->deskripsi}}</textarea>
                 </div>
-                <a href="/kategori" type="submit" class="btn btn-info" style="color :aliceblue">kembali</a>
                 <button type="submit" class="btn btn-dark" style="color :aliceblue">Submit</button>
             </form>
         </div>

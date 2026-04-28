@@ -1,0 +1,16 @@
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #078b9c;
+    font-weight: 600;
+    margin-bottom: 15px;
+    transition: transform 0.2s;
+}
+
+.btn-back:hover {
+    transform: translateX(-5px);
+    color: #078b9c;
+}
+
+/*Css untuk detail produk
